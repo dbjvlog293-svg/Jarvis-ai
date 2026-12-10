@@ -128,7 +128,7 @@ async def ask_claude(client, system, messages, limit):
 
 async def synthesise(client, system, messages, analyses, mode, limit):
     # Gemini combines the independent responses into the final JARVIS answer.
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     original = messages[-1]["content"]
     if mode == "router":
         task = "Combine the AI analyses into ONE correct JARVIS command. Return ONLY valid JSON as requested; no markdown."
