@@ -1,0 +1,4 @@
+Build Command:  pip install -r requirements.txt
+Start Command:  gunicorn app:app --workers 1 --threads 4 --timeout 120
+Environment:    GEMINI_API_KEY = (your key)
+Optional:       GEMINI_MODEL = gemini-2.5-flash
