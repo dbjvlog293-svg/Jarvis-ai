@@ -8,7 +8,7 @@ app = Flask(__name__)
 CORS(app)  # JARVIS.html is served from another address, so allow cross-origin calls
 
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash").strip()
 GURL = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 BASE = os.path.dirname(os.path.abspath(__file__))
 
