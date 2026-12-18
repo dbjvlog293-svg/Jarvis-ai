@@ -1,7 +1,7 @@
 import os, re, time
 import xml.etree.ElementTree as ET
 import requests
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 
 app = Flask(__name__)
@@ -10,11 +10,16 @@ CORS(app)  # JARVIS.html is served from another address, so allow cross-origin c
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()
 GURL = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
-
+BASE = os.path.dirname(os.path.abspath(__file__))
 
 @app.route("/")
 def home():
-    return "JARVIS backend running"
+    return send_from_directory(BASE, "JARVIS.html")
+
+
+@app.route("/robot.jpg")
+def robot():
+    return send_from_directory(BASE, "robot.jpg")
 
 
 @app.route("/api/ping")
